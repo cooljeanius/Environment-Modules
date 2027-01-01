@@ -73,6 +73,21 @@
 #
 #     same as release, but distcheck is not performed
 #
+# BUGS
+#
+#   (1) The USEREMAIL validation checks USERNAME instead of USEREMAIL. An
+#   unset email address is accepted when a username is present, producing
+#   incomplete commit and release log entries. [Rating: minor]
+#
+#   (2) The generated cvs-rm rule changes directory using $(srddir) instead
+#   of $(srcdir). In a separate build directory it runs cvs remove in the
+#   wrong directory. [Rating: major]
+#
+#   (3) The generated branch-minor rule invokes the version updater with
+#   change=1, just like branch-major. It increments the major version and
+#   resets lower components rather than incrementing the minor version.
+#   [Rating: major]
+#
 # LICENSE
 #
 #   Copyright (c) 2009 Tom Howard <tomhoward@users.sf.net>
@@ -82,10 +97,15 @@
 #   and this notice are preserved. This file is offered as-is, without any
 #   warranty.
 
-#serial 21
+#serial 25
 
 AC_DEFUN([AX_CVS],
 [
+  m4_warn([portability],
+    [$0: cvs-rm runs in the wrong directory with a separate build tree.])
+  m4_warn([syntax],
+    [$0: branch-minor increments the major version instead of the minor
+     version.])
 AC_REQUIRE([AX_SPLIT_VERSION])
 
 AC_SUBST([ANON_CVSROOT], [$1])
@@ -359,7 +379,7 @@ cvs-add:
 branch-major:
 	@tag=\"\$(PACKAGE)-${AX_MAJOR_VERSION}\"; \\
 	echo \"\"; \\
-	echo \"Creating major brach: ${AX_DOLLAR}${AX_DOLLAR}tag\"; \\
+	echo \"Creating major branch: ${AX_DOLLAR}${AX_DOLLAR}tag\"; \\
 	(cd \"${AX_DOLLAR}(top_srcdir)\"; \$(CVS) tag -b \"${AX_DOLLAR}${AX_DOLLAR}tag\"; ); \\
 	\$(GAWK) -f ax_cvs_rel.awk -v change=1 \"${AX_DOLLAR}(top_srcdir)/configure.ac\" > configure.tmp; \\
 	touch ${AX_DOLLAR}(top_builddir)/commitlog; \\
@@ -389,7 +409,7 @@ branch-major:
 branch-minor:
 	@tag=\"\$(PACKAGE)-${AX_MAJOR_VERSION}_${AX_MINOR_VERSION}\"; \\
 	echo \"\"; \\
-	echo \"Creating minor brach: ${AX_DOLLAR}${AX_DOLLAR}tag\"; \\
+	echo \"Creating minor branch: ${AX_DOLLAR}${AX_DOLLAR}tag\"; \\
 	(cd \"${AX_DOLLAR}(top_srcdir)\"; \$(CVS) tag -b \"${AX_DOLLAR}${AX_DOLLAR}tag\"; ); \\
 	\$(GAWK) -f ax_cvs_rel.awk -v change=1 \"${AX_DOLLAR}(top_srcdir)/configure.ac\" > configure.tmp; \\
 	touch ${AX_DOLLAR}(top_builddir)/commitlog; \\

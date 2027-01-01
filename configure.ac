@@ -223,7 +223,6 @@ AM_PROG_CC_C_O
 XORG_PROG_RAWCPP
 AC_LANG([C])
 AC_PROG_CXX
-AC_PROG_GCC_TRADITIONAL
 AC_PROG_INSTALL
 AM_PROG_INSTALL_STRIP
 AM_PROG_INSTALL_SH
@@ -267,14 +266,14 @@ AC_HEADER_DIRENT
 AC_HEADER_STAT
 AC_HEADER_TIOCGWINSZ
 AC_CHECK_HEADERS([assert.h ctype.h dejagnu.h fcntl.h libintl.h \
-	locale.h modules_def.h ndir.h stdarg.h stdio.h sysconf.h syslog.h \
+	locale.h modules_def.h ndir.h stdarg.h sysconf.h syslog.h \
 	sys/dir.h sys/ioctl.h sys/mode.h sys/ndir.h sys/termios.h \
 	termio.h varargs.h])dnl
 gl_AC_HEADER_INTTYPES_H
 SC_MISSING_POSIX_HEADERS
 
 if test "x${ac_cv_header_strings_h}" = "x"; then
-  test -z "${ac_cv_header_strings_h}"
+  test -z "${ac_cv_header_strings_h}" || unset ac_cv_header_strings_h
   AC_CHECK_HEADERS([strings.h])
 fi
 
@@ -295,6 +294,7 @@ AC_TYPE_INTPTR_T
 AC_TYPE_UID_T
 AC_TYPE_PID_T
 AC_TYPE_SIZE_T
+AC_TYPE_SSIZE_T
 AC_TYPE_LONG_LONG_INT
 gl_AC_TYPE_UINTMAX_T
 AC_STRUCT_TM
