@@ -637,8 +637,8 @@ int	 Execute_TclFile(	Tcl_Interp	*interp,
             case TCL_OK:	gotPartial = 0;
 		continue;	/** while **/
 		
-            case TCL_ERROR:	interp->errorLine = ((linenum-1)-gotPartial) +
-		interp->errorLine;
+            case TCL_ERROR:	TCL_SET_ERROR_LINE(interp,
+		    ((linenum-1)-gotPartial) + TCL_ERROR_LINE(interp));
 		/* FALLTHROUGH */
 		
             case TCL_LEVEL0_RETURN:
