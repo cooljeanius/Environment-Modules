@@ -49,6 +49,14 @@
 #  define TCL_RESULT(interp) Tcl_GetStringResult(interp)
 #endif /* TCL_MAJOR_VERSION < 8 */
 
+#if (TCL_MAJOR_VERSION > 8 || (TCL_MAJOR_VERSION == 8 && TCL_MINOR_VERSION >= 5))
+#  define TCL_ERROR_LINE(interp) Tcl_GetErrorLine(interp)
+#  define TCL_SET_ERROR_LINE(interp, line) Tcl_SetErrorLine(interp, line)
+#else
+#  define TCL_ERROR_LINE(interp) ((interp)->errorLine)
+#  define TCL_SET_ERROR_LINE(interp, line) ((interp)->errorLine = (line))
+#endif /* Tcl 8.5+ */
+
 #ifndef HAVE_STDINT_H
 /* assume 32 bit - hope for the best */
 typedef	int	intptr_h;
